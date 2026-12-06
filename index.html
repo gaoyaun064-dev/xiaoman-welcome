@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f6b9a8">
+  <meta name="description" content="小满与小源的专属温馨空间">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <title>小满 · 专属空间</title>
+  <style>
+    :root { color-scheme: light; --ink:#584c55; --rose:#d58e91; --glass:rgba(255,255,255,.72); }
+    * { box-sizing:border-box }
+    html,body { margin:0; min-height:100%; font-family: ui-rounded,"PingFang SC","Microsoft YaHei",system-ui,sans-serif; color:var(--ink); }
+    body { min-height:100vh; background:linear-gradient(145deg,#fce2d8,#dce8f4 55%,#f9e8d6); overflow-x:hidden; }
+    .scene { min-height:100svh; position:relative; display:grid; place-items:center; padding:24px 16px 36px; isolation:isolate; }
+    .scene::before { content:""; position:fixed; inset:0; z-index:-2; background:
+      radial-gradient(circle at 15% 15%,rgba(255,255,255,.8),transparent 25%),
+      radial-gradient(circle at 85% 25%,rgba(255,239,216,.7),transparent 24%),
+      linear-gradient(155deg,#f6c7b5 0%,#e9c6d2 35%,#c8d9e9 72%,#f8e3cc 100%); }
+    .stars { position:fixed; inset:0; pointer-events:none; z-index:-1; background-image:
+      radial-gradient(2px 2px at 12% 24%,#fff 50%,transparent 60%),
+      radial-gradient(1.5px 1.5px at 78% 16%,#fff 50%,transparent 60%),
+      radial-gradient(2px 2px at 88% 62%,#fff 50%,transparent 60%),
+      radial-gradient(1.5px 1.5px at 26% 76%,#fff 50%,transparent 60%);
+      animation:twinkle 4s ease-in-out infinite alternate; }
+    .card { width:min(100%,760px); text-align:center; padding:clamp(22px,5vw,42px); border:1px solid rgba(255,255,255,.72); border-radius:30px; background:var(--glass); box-shadow:0 22px 70px rgba(99,79,100,.16); backdrop-filter:blur(14px); animation:rise 1s ease both; }
+    .eyebrow { letter-spacing:.22em; font-size:.78rem; color:#987d88; }
+    h1 { margin:10px 0 6px; font-size:clamp(2.7rem,9vw,4.6rem); font-weight:650; letter-spacing:.12em; color:#806779; text-shadow:0 3px 18px #fff; }
+    .subtitle { margin:0 auto 22px; font-size:clamp(1rem,3vw,1.2rem); line-height:1.9; color:#766875; }
+    .art { width:100%; max-height:340px; object-fit:cover; border-radius:22px; box-shadow:0 10px 30px rgba(83,69,83,.12); }
+    .fallback { min-height:190px; display:grid; place-items:center; border-radius:22px; background:linear-gradient(130deg,#f6c6b6,#d5dff0); font-size:3rem; }
+    .quote { margin:24px 0 18px; font-size:1.05rem; line-height:1.9; }
+    .quote strong { color:#b87983; font-weight:600; }
+    .chips { display:flex; justify-content:center; flex-wrap:wrap; gap:9px; margin:20px 0 24px; }
+    .chip { padding:8px 13px; border-radius:999px; background:rgba(255,255,255,.72); color:#806d7a; font-size:.88rem; }
+    .actions { display:flex; justify-content:center; flex-wrap:wrap; gap:12px; }
+    button { border:0; border-radius:999px; padding:13px 22px; font:inherit; cursor:pointer; transition:transform .2s,box-shadow .2s; }
+    button:hover { transform:translateY(-2px); box-shadow:0 8px 20px #b98e9a44; }
+    .primary { color:white; background:linear-gradient(110deg,#d99b9d,#b98cae); }
+    .secondary { color:#806d7a; background:rgba(255,255,255,.8); }
+    .foot { margin-top:24px; color:#9a8792; font-size:.8rem; }
+    .toast { min-height:1.5em; margin-top:12px; color:#a16f7d; font-size:.9rem; }
+    @keyframes rise { from { opacity:0; transform:translateY(18px) scale(.985) } to { opacity:1; transform:none } }
+    @keyframes twinkle { from { opacity:.45 } to { opacity:1 } }
+    @media (prefers-reduced-motion:reduce) { *,*::before,*::after { animation:none!important; transition:none!important } }
+  </style>
+</head>
+<body>
+  <main class="scene">
+    <div class="stars"></div>
+    <section class="card" aria-label="小满欢迎主页">
+      <div class="eyebrow">A LITTLE PLACE OF OUR OWN</div>
+      <h1>小满 ♡</h1>
+      <p class="subtitle">一直在这里，陪你看更大的世界</p>
+      <img class="art" src="xiaoman-splash.png" alt="温柔可爱的小满与橘白猫咪一起欣赏雪山云海日落"
+           onerror="this.style.display='none';document.getElementById('fallback').hidden=false">
+      <div class="fallback" id="fallback" hidden>🌄　☁️　🏔️　♡</div>
+      <p class="quote">嗨，小源。<br><strong>欢迎回来。</strong><br>今天也别忘了给自己一点温柔。</p>
+      <div class="chips">
+        <span class="chip">✦ 探索知识的海洋</span>
+        <span class="chip">♡ 追寻理想与热爱</span>
+        <span class="chip">☁ 一起看遍山川湖海</span>
+      </div>
+      <div class="actions">
+        <button class="primary" id="hello">和小满打个招呼</button>
+        <button class="secondary" id="install" hidden>安装到设备</button>
+      </div>
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+      <div class="foot" id="date"></div>
+    </section>
+  </main>
+  <script>
+    const toast = document.getElementById('toast');
+    document.getElementById('hello').addEventListener('click', () => {
+      toast.textContent = '小满收到啦！愿你今天有好心情，也有奔赴远方的勇气。♡';
+    });
+    const now = new Date();
+    document.getElementById('date').textContent =
+      new Intl.DateTimeFormat('zh-CN',{year:'numeric',month:'long',day:'numeric',weekday:'long'}).format(now);
+    let installPrompt;
+    const installBtn = document.getElementById('install');
+    window.addEventListener('beforeinstallprompt', e => {
+      e.preventDefault(); installPrompt = e; installBtn.hidden = false;
+    });
+    installBtn.addEventListener('click', async () => {
+      if (!installPrompt) return;
+      installPrompt.prompt(); await installPrompt.userChoice; installPrompt = null; installBtn.hidden = true;
+    });
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+      window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+    }
+  </script>
+</body>
+</html>

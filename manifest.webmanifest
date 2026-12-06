@@ -1,0 +1,11 @@
+{
+  "name": "小满 · 专属空间",
+  "short_name": "小满",
+  "description": "小满与小源的专属温馨空间",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6c7b5",
+  "theme_color": "#f6b9a8",
+  "icons": [{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+}
